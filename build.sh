@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Full build: stitch imagery, detect tanks, estimate fill, render video, strip metadata.
+# Full build: stitch imagery, detect tanks, estimate fill, render video, add score, strip metadata.
 # Usage: ./build.sh cushing_pack.tar
 set -euo pipefail
 tar xf "$1"
@@ -17,6 +17,8 @@ python3 render.py video 315 630 out/b.mp4 &
 wait
 printf "file 'a.mp4'\nfile 'b.mp4'\n" > out/l.txt
 ffmpeg -v error -y -f concat -safe 0 -i out/l.txt -c copy render.mp4
-./clean_metadata.sh render.mp4 astra_6_3_cushing.mp4
-rm -rf out render.mp4
+python3 music.py     # original score -> music.wav
+ffmpeg -v error -y -i render.mp4 -i music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest mixed.mp4
+./clean_metadata.sh mixed.mp4 astra_6_3_cushing.mp4
+rm -rf out render.mp4 mixed.mp4
 echo "done: astra_6_3_cushing.mp4"
