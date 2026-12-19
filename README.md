@@ -78,7 +78,7 @@ The width of that crescent tells you how far the oil level has dropped.
 - **Whole hub:** every tank gets a fill arc coloured from red (empty) to green (full), with its percentage. Storage counter to 24.31M bbl, capacity 67.7M bbl.
 - **Finale:** `ASTRA 6.3 vs EIA` card, Δ 0.5%, 48 hours earlier, and a WTI chart marking the ASTRA read and the EIA print, ending at $81.25.
 
-- **Music:** an original cinematic score (D minor, 120 BPM), hybrid-orchestral and fully synthesized: dark strings, a distant felt-piano motif and a ticking clock under the orbital zoom; a low brass braam, taiko hit and a driving string ostinato when the scan starts; a sub drop and taiko into tank #061 with a bell for the sun, ticks for the measurement and a piano chord on `FILL 18%`; full drive with drums and the piano motif over the whole-hub read; wide hits on the EIA card and the print.
+- **Music:** the published cut uses a free trap type beat ("ROLEX"), 55.2–76.2 s of the track, placed so the 808 drop after the quiet break lands exactly on the start of the scan (3.4 s). The beat is not included in this repo. [`music.py`](music.py) is an original fully synthesized cinematic alternative, timed to the same cues.
 
 Style: dark HUD, cyan `#00E5FF` accent, amber for the sun, DejaVu Sans Mono and Inter, 1920×1080, 30 fps, 21 s.
 
@@ -101,7 +101,8 @@ Final tank list: [`data/tanks.json`](data/tanks.json) (pixel x/y/r in the stitch
 
 ```bash
 pip install -r requirements.txt     # also needs ffmpeg, DejaVu Sans Mono and Inter fonts
-./build.sh cushing_pack.tar         # -> astra_6_3_cushing.mp4
+./build.sh cushing_pack.tar                     # synthesized score
+./build.sh cushing_pack.tar beat.m4a 55.24      # your own track, drop at 3.4 s
 ```
 
 Test stills for chosen times: `python3 render.py stills 1.6 5.0 10.8 15.0 20.8` (written to `/tmp`).
@@ -125,6 +126,9 @@ Test stills for chosen times: `python3 render.py stills 1.6 5.0 10.8 15.0 20.8` 
 
 6. **Add music**
    > Add music to the video.
+
+7. **Swap the track**
+   > Plastic music, make something better. Use this music.
 
 ## Imagery credits
 
