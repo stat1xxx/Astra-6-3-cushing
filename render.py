@@ -87,7 +87,7 @@ def hud(c,t,cam):
     cx,cy,ww=cam
     lon=-96.80+cx/NX*0.085; lat=35.975-cy/NY*0.06
     a=ss(0.0,0.4,t)*(1-ss(16.3,16.9,t))
-    panel(c,40,36,470,92,a)
+    panel(c,40,36,530,92,a)
     txt(c,'ASTRA 6.3',62,76,30,CY,a,MONO)
     txt(c,'ORBITAL ANALYSIS · LIVE',252,76,20,WHITE,0.8*a,MONO,False)
     txt(c,f'{abs(lat):.4f}°N  {abs(lon):.4f}°W',62,110,22,WHITE,0.9*a,MONO,False)
@@ -113,7 +113,7 @@ def overlay(t,cam,bg):
     # --- intro title
     a=ss(0.3,0.8,t)*(1-ss(2.9,3.4,t))
     if a>0:
-        txt(c,'CUSHING, OKLAHOMA',W/2,H-190,78,WHITE,a,SANS,True,'c')
+        txt(c,'CUSHING, OKLAHOMA, USA',W/2,H-190,78,WHITE,a,SANS,True,'c')
         txt(c,'the tank farm where the price of WTI oil is set',W/2,H-138,34,WHITE,0.85*a,SANS,False,'c')
         # target marker
         hx,hy=w2o(cam,*HUB); pr=30+12*math.sin(t*6)

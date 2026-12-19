@@ -71,7 +71,7 @@ The width of that crescent tells you how far the oil level has dropped.
 
 ## What's in the video
 
-- **Orbital zoom:** Sentinel-2 view of north-central Oklahoma, zooming into Cushing and handing over to 0.6 m aerial imagery. Title: `CUSHING, OKLAHOMA · the tank farm where the price of WTI oil is set`.
+- **Orbital zoom:** Sentinel-2 view of north-central Oklahoma, zooming into Cushing and handing over to 0.6 m aerial imagery. Title: `CUSHING, OKLAHOMA, USA · the tank farm where the price of WTI oil is set`.
 - **HUD:** `ASTRA 6.3 · ORBITAL ANALYSIS · LIVE`, live lat/lon, field of view, ground resolution, scale bar.
 - **Detection:** a scan line sweeps the hub and rings every tank it passes. Counter to 216.
 - **Close-up:** tank #061 with a measured ring, the real shadow pixels tinted orange, the sun vector, the shadow measurement, roof drop and `FILL 18%`.
