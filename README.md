@@ -78,7 +78,7 @@ The width of that crescent tells you how far the oil level has dropped.
 - **Whole hub:** every tank gets a fill arc coloured from red (empty) to green (full), with its percentage. Storage counter to 24.31M bbl, capacity 67.7M bbl.
 - **Finale:** `ASTRA 6.3 vs EIA` card, Δ 0.5%, 48 hours earlier, and a WTI chart marking the ASTRA read and the EIA print, ending at $81.25.
 
-- **Music:** an original synthesized score (D minor, 120 BPM) cut to the picture: a low drone under the orbital zoom, a hit and a sonar ping when the scan starts with a blip for every tank found, a riser into tank #061, a shimmer for the sun, ticks for the measurement, a hit on `FILL 18%`, a full groove with an arpeggio under the whole-hub read, and impacts on the EIA card and the print.
+- **Music:** an original cinematic score (D minor, 120 BPM), hybrid-orchestral and fully synthesized: dark strings, a distant felt-piano motif and a ticking clock under the orbital zoom; a low brass braam, taiko hit and a driving string ostinato when the scan starts; a sub drop and taiko into tank #061 with a bell for the sun, ticks for the measurement and a piano chord on `FILL 18%`; full drive with drums and the piano motif over the whole-hub read; wide hits on the EIA card and the print.
 
 Style: dark HUD, cyan `#00E5FF` accent, amber for the sun, DejaVu Sans Mono and Inter, 1920×1080, 30 fps, 21 s.
 
@@ -92,7 +92,7 @@ Style: dark HUD, cyan `#00E5FF` accent, amber for the sun, DejaVu Sans Mono and 
 4. **Rim fit and shadow.** [`refine.py`](refine.py): local Hough circle fit for the real rim, then the share of dark pixels inside it. Isolated detections are dropped.
 5. **Fill and barrels.** [`fill.py`](fill.py): final filter on roof brightness and contrast, fill level from the shadow, capacity from radius × 14.6 m wall.
 6. **Render.** [`render.py`](render.py): affine warps of the image pyramid for the camera, cairo for the HUD, ffmpeg for encoding. Two processes in parallel.
-7. **Music.** [`music.py`](music.py) synthesizes kick, hats, snare, bass, pads, drone, risers, booms, pings and blips with numpy/scipy, with every cue timed to the render.
+7. **Music.** [`music.py`](music.py) synthesizes a string ensemble (detuned voices with random phases, vibrato and stereo spread), low brass, felt piano with inharmonic partials, taiko, sub drops, swells, bells and a clock tick with numpy/scipy. Mix: kick sidechain on the ostinato, convolution hall reverb, RMS glue compression and soft clipping. Every cue is timed to the render.
 8. **Clean.** [`clean_metadata.sh`](clean_metadata.sh) strips container tags and encoder strings.
 
 Final tank list: [`data/tanks.json`](data/tanks.json) (pixel x/y/r in the stitched NAIP frame, shadow share, fill, capacity in barrels).
